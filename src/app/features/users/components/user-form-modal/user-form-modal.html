@@ -1,0 +1,80 @@
+<mat-dialog-content class="modal-content">
+  <h2 class="modal-title">
+    {{ isEditMode ? 'Editar usuário' : 'Adicionar novo usuário' }}
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" id="user-form" novalidate>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Usuário (e-mail) *</mat-label>
+      <input matInput type="email" formControlName="email" id="input-email" autocomplete="email"
+        placeholder="exemplo@email.com" />
+      @if (form.get('email')?.touched && form.get('email')?.invalid) {
+      <mat-error>{{ getErrorMessage('email') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nome completo *</mat-label>
+      <input matInput type="text" formControlName="name" id="input-name" autocomplete="name"
+        placeholder="Nome e sobrenome" />
+      @if (form.get('name')?.touched && form.get('name')?.invalid) {
+      <mat-error>{{ getErrorMessage('name') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="row-fields">
+
+      <mat-form-field appearance="outline" class="field-cpf">
+        <mat-label>CPF *</mat-label>
+        <input matInput type="text" formControlName="cpf" id="input-cpf" placeholder="000.000.000-00" maxlength="14"
+          (input)="onCpfInput($event)" />
+        @if (form.get('cpf')?.touched && form.get('cpf')?.invalid) {
+        <mat-error>{{ getErrorMessage('cpf') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field-phone">
+        <mat-label>Número do telefone *</mat-label>
+        <input matInput type="tel" formControlName="phone" id="input-phone" placeholder="(00) 00000-0000" maxlength="15"
+          (input)="onPhoneInput($event)" />
+        @if (form.get('phone')?.touched && form.get('phone')?.invalid) {
+        <mat-error>{{ getErrorMessage('phone') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="field-phone-type">
+        <mat-label>Tipo</mat-label>
+        <mat-select formControlName="phoneType" id="select-phone-type">
+          @for (option of phoneTypeOptions; track option.value) {
+          <mat-option [value]="option.value">{{ option.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+    </div>
+
+    @if (form.get('phoneType')?.value === 'CELULAR') {
+    <p class="sms-info">
+      O usuário receberá uma senha provisória para acesso ao sistema por SMS.
+    </p>
+    }
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions class="modal-actions">
+  <button mat-button type="button" id="btn-cancel" (click)="onCancel()">
+    Cancelar
+  </button>
+
+  <button mat-flat-button color="primary" type="submit" form="user-form" id="btn-save"
+    [disabled]="form.invalid || isSaving">
+    @if (isSaving) {
+    <mat-spinner diameter="18" class="btn-spinner"></mat-spinner>
+    Salvando...
+    } @else {
+    SALVAR
+    }
+  </button>
+</mat-dialog-actions>

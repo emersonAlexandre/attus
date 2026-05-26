@@ -1,59 +1,135 @@
-# Attus
+# Attus — Gerenciamento de Usuários
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+> Avaliação técnica para vaga de Front-End Developer.
+> Sistema de listagem e gerenciamento de usuários construído com **Angular 21**, **Angular Material**, **Signals** e **RxJS**.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🚀 Tecnologias utilizadas
 
-```bash
-ng serve
+| Tecnologia | Versão | Papel |
+|---|---|---|
+| Angular | 21 | Framework principal |
+| Angular Material | 21 | Componentes UI |
+| Signals | (nativo Angular 17+) | Gerenciamento de estado reativo |
+| RxJS | 7.8 | Programação reativa / operadores |
+| Vitest | 4 | Testes unitários |
+
+---
+
+## 📁 Estrutura do projeto
+
+```
+src/
+├── app/
+│   ├── core/
+│   │   ├── services/
+│   │   │   └── user.service.ts          # Serviço com dados mockados + RxJS
+│   │   └── validators/
+│   │       └── form-validators.ts       # Validadores de CPF, telefone e e-mail
+│   ├── features/
+│   │   └── users/
+│   │       ├── models/
+│   │       │   └── user.model.ts        # Interface User e tipos
+│   │       └── components/
+│   │           ├── user-list/           # Tela de listagem principal
+│   │           └── user-form-modal/     # Modal de cadastro/edição
+│   ├── app.ts                           # Componente raiz
+│   └── app.config.ts                   # Configuração global (providers)
+├── test-setup.ts                        # Setup do ambiente de testes
+└── styles.css                          # Estilos globais
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## ⚙️ Instalação
 
 ```bash
-ng generate component component-name
+# 1. Clone o repositório
+git clone <url-do-repositorio>
+cd attus
+
+# 2. Instale as dependências
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
+
+## ▶️ Execução
 
 ```bash
-ng generate --help
+# Inicia o servidor de desenvolvimento
+npm start
+
+# Acesse em: http://localhost:4200
 ```
 
-## Building
+---
 
-To build the project run:
+## 🧪 Testes
 
 ```bash
-ng build
+# Executa todos os testes
+npm test
+
+# Executa com relatório de cobertura
+npm run test:coverage
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+> A cobertura mínima configurada é **60%** de linhas, funções, branches e statements.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## ✅ Funcionalidades implementadas
 
-```bash
-ng test
-```
+### Listagem de Usuários
+- ✅ Cards com nome, e-mail e botão de editar
+- ✅ Filtro por nome/e-mail com **debounce de 300ms**
+- ✅ Estado de **loading** durante carregamento
+- ✅ Estado de **erro** com botão de retry
+- ✅ Estado de **lista vazia**
+- ✅ Dados mockados via array estático no serviço
+- ✅ **Paginação** (diferencial)
 
-## Running end-to-end tests
+### Modal de Cadastro/Edição
+- ✅ Formulário reativo com validação por campo
+- ✅ Campos: e-mail, nome, CPF, telefone, tipo de telefone
+- ✅ **Validação de formato**: e-mail (regex), CPF (algoritmo oficial), telefone (regex)
+- ✅ Mensagens de erro por campo
+- ✅ Botão SALVAR desabilitado enquanto formulário inválido
+- ✅ Modo edição com preenchimento automático
+- ✅ Máscara nos campos CPF e telefone
 
-For end-to-end (e2e) testing, run:
+### Requisitos Técnicos
+- ✅ **Componentes standalone** (sem NgModule)
+- ✅ **RxJS operators** além de map e tap: `debounceTime`, `switchMap`, `catchError`, `combineLatest`, `distinctUntilChanged`, `startWith`
+- ✅ **Subscriptions sem memory leak** via `takeUntilDestroyed(destroyRef)`
+- ✅ **Signals** para estado local dos componentes
+- ✅ **Cobertura de testes >60%** com Vitest
 
-```bash
-ng e2e
-```
+---
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 🔬 Operadores RxJS em uso real
 
-## Additional Resources
+| Operador | Arquivo | Propósito |
+|---|---|---|
+| `debounceTime(300)` | `user-list.ts` | Aguarda 300ms após o usuário parar de digitar |
+| `switchMap` | `user-list.ts` | Cancela a busca anterior ao iniciar nova |
+| `catchError` | `user-list.ts` | Captura erros sem quebrar o stream |
+| `combineLatest` | `user-list.ts` | Combina busca + refresh em um único stream |
+| `distinctUntilChanged` | `user-list.ts` | Evita buscas repetidas com mesmo valor |
+| `startWith` | `user-list.ts` | Emite valor inicial ao montar o componente |
+| `delay` | `user.service.ts` | Simula latência da API |
+| `BehaviorSubject` | `user.service.ts` | Estado reativo da lista de usuários |
+| `finalize` | `user-form-modal.ts` | Desativa spinner após operação (sucesso ou erro) |
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+## 📝 Arquivos de teste
+
+| Arquivo | O que testa |
+|---|---|
+| `user.service.spec.ts` | CRUD, busca, erros, Signals |
+| `form-validators.spec.ts` | CPF (algoritmo), telefone, e-mail |
+| `user-form-modal.spec.ts` | Formulário, validações, máscaras, modos |
+| `user-list.spec.ts` | Renderização, busca, modal, paginação, erro |

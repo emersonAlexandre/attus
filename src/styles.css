@@ -1,1 +1,33 @@
-/* You can add global styles to this file, and also import other style files */
+/* =====================================================
+   Estilos globais — Attus
+   ===================================================== */
+
+/* Reset básico */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #eeeeee;
+  color: #212121;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Estilos globais para o dialog do Angular Material */
+.user-dialog .mat-mdc-dialog-container {
+  border-radius: 4px !important;
+}
+
+/* Remoção de outline padrão dos botões de ícone */
+button:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}

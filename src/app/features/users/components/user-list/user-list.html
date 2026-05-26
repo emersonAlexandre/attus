@@ -1,0 +1,81 @@
+<mat-toolbar class="app-toolbar">
+  <button mat-icon-button aria-label="Menu" id="btn-menu">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span class="toolbar-title">USUÁRIOS</span>
+
+  <div class="search-wrapper">
+    <mat-icon class="search-icon">search</mat-icon>
+    <input class="search-input" type="text" placeholder="Pesquisar..." [formControl]="searchControl" id="input-search"
+      aria-label="Pesquisar usuários por nome ou e-mail" />
+  </div>
+</mat-toolbar>
+
+<main class="main-content">
+
+  <h1 class="section-title">Usuários cadastrados</h1>
+
+  @if (isLoading()) {
+  <div class="state-container" id="loading-state">
+    <mat-spinner diameter="40" color="primary"></mat-spinner>
+    <p class="state-text">Carregando usuários...</p>
+  </div>
+  }
+
+  @if (!isLoading() && errorMessage()) {
+  <div class="state-container error-state" id="error-state">
+    <mat-icon class="error-icon">error_outline</mat-icon>
+    <p class="state-text">{{ errorMessage() }}</p>
+    <button mat-stroked-button color="warn" (click)="retry()" id="btn-retry">
+      <mat-icon>refresh</mat-icon>
+      Tentar novamente
+    </button>
+  </div>
+  }
+
+  @if (!isLoading() && !errorMessage() && !hasUsers()) {
+  <div class="state-container" id="empty-state">
+    <mat-icon class="empty-icon">group_off</mat-icon>
+    <p class="state-text">Nenhum usuário encontrado.</p>
+  </div>
+  }
+
+  @if (!isLoading() && !errorMessage() && hasUsers()) {
+  <div class="user-list" id="user-list">
+
+    @for (user of displayedUsers(); track user.id) {
+    <div class="user-card" [attr.data-user-id]="user.id">
+
+      <div class="user-avatar">
+        <mat-icon>person</mat-icon>
+      </div>
+
+      <div class="user-info">
+        <span class="user-name">{{ user.name }}</span>
+        <span class="user-email">{{ user.email }}</span>
+      </div>
+
+      <button mat-icon-button class="edit-btn" [id]="'btn-edit-' + user.id" [matTooltip]="'Editar ' + user.name"
+        (click)="openEditModal(user)" aria-label="Editar usuário">
+        <mat-icon>edit</mat-icon>
+      </button>
+
+    </div>
+    }
+
+  </div>
+
+  @if (totalFiltered() > pageSize()) {
+  <mat-paginator [length]="totalFiltered()" [pageSize]="pageSize()" [pageSizeOptions]="pageSizeOptions"
+    [pageIndex]="currentPage()" (page)="onPageChange($event)" aria-label="Paginação de usuários"
+    id="paginator"></mat-paginator>
+  }
+
+  }
+
+</main>
+
+<button mat-fab color="warn" class="fab-button" id="btn-add-user" matTooltip="Adicionar novo usuário"
+  (click)="openCreateModal()" aria-label="Adicionar novo usuário">
+  <mat-icon>add</mat-icon>
+</button>
